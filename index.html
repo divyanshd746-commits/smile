@@ -1,0 +1,699 @@
+# Slide View Apology Website (HTML/CSS/JS)
+
+Save this as `index.html`
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>For My Angry Cutie 💖</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    overflow:hidden;
+    background:#000;
+}
+
+.slider{
+    display:flex;
+    width:500vw;
+    height:100vh;
+    transition:1s ease-in-out;
+}
+
+.slide{
+    width:100vw;
+    height:100vh;
+    flex-shrink:0;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:20px;
+    position:relative;
+    overflow:hidden;
+}
+
+/* Floating Hearts */
+.heart{
+    position:absolute;
+    color:rgba(255,255,255,0.7);
+    animation:float 6s linear infinite;
+}
+
+@keyframes float{
+    0%{
+        transform:translateY(0) rotate(0deg);
+        opacity:1;
+    }
+    100%{
+        transform:translateY(-120vh) rotate(360deg);
+        opacity:0;
+    }
+}
+
+/* Slide Colors */
+.slide1{
+    background:linear-gradient(135deg,#ff758c,#ff7eb3);
+    color:white;
+}
+
+.slide2{
+    background:#000;
+    color:#00ff99;
+}
+
+.slide3{
+    background:linear-gradient(135deg,#667eea,#764ba2);
+    color:white;
+}
+
+.slide4{
+    background:linear-gradient(135deg,#f093fb,#f5576c);
+    color:white;
+}
+
+.slide5{
+    background:linear-gradient(135deg,#43cea2,#185a9d);
+    color:white;
+}
+
+h1{
+    font-size:3rem;
+    margin-bottom:20px;
+    z-index:2;
+}
+
+p{
+    max-width:700px;
+    line-height:1.8;
+    font-size:1.2rem;
+    z-index:2;
+}
+
+.btn{
+    margin-top:30px;
+    padding:15px 30px;
+    border:none;
+    border-radius:50px;
+    background:white;
+    color:#ff4d79;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+    font-size:1rem;
+    z-index:2;
+}
+
+.btn:hover{
+    transform:scale(1.1);
+}
+
+/* Navigation */
+.nav{
+    position:fixed;
+    bottom:20px;
+    width:100%;
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    z-index:100;
+}
+
+.nav button{
+    width:15px;
+    height:15px;
+    border:none;
+    border-radius:50%;
+    background:white;
+    opacity:0.5;
+    cursor:pointer;
+}
+
+.nav button.active{
+    opacity:1;
+    transform:scale(1.3);
+}
+
+/* Terminal */
+.terminal{
+    background:#000;
+    width:100%;
+    height:100vh;
+    padding:30px;
+    text-align:left;
+    overflow-y:auto;
+    color:#00ff88;
+    font-size:1rem;
+    line-height:1.7;
+}
+
+.line{
+    margin:10px 0;
+    opacity:0;
+    animation:appear 0.5s forwards;
+    font-family:monospace;
+}
+
+@keyframes appear{
+    to{
+        opacity:1;
+    }
+}
+
+/* Photo Section */
+.photos{
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+    justify-content:center;
+    margin-top:30px;
+}
+
+.photo-box{
+    width:280px;
+    height:350px;
+    border-radius:20px;
+    overflow:hidden;
+    border:3px solid rgba(255,255,255,0.4);
+    box-shadow:0 10px 25px rgba(0,0,0,0.3);
+    transition:0.4s;
+}
+
+.photo-box:hover{
+    transform:translateY(-10px) scale(1.03);
+}
+
+.photo-box img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+/* Game */
+#gameArea{
+    position:relative;
+    width:90%;
+    max-width:400px;
+    height:450px;
+    background:rgba(255,255,255,0.2);
+    border-radius:20px;
+    overflow:hidden;
+    margin-top:20px;
+}
+
+.falling-heart{
+    position:absolute;
+    font-size:30px;
+    cursor:pointer;
+    animation:fall 3s linear forwards;
+}
+
+@keyframes fall{
+    from{
+        top:-50px;
+    }
+    to{
+        top:100%;
+    }
+}
+
+.score{
+    margin-top:20px;
+    font-size:1.5rem;
+    font-weight:bold;
+}
+
+/* Date Buttons */
+.date-options{
+    display:flex;
+    flex-wrap:wrap;
+    gap:15px;
+    justify-content:center;
+    margin-top:30px;
+}
+
+.date-btn{
+    padding:15px 20px;
+    border:none;
+    border-radius:40px;
+    background:white;
+    color:#185a9d;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.date-btn:hover{
+    transform:scale(1.1);
+}
+
+#dateResult{
+    margin-top:25px;
+    font-size:1.3rem;
+}
+
+.swipe-text{
+    position:absolute;
+    bottom:80px;
+    font-size:0.9rem;
+    opacity:0.8;
+}
+
+/* Better Navigation Buttons */
+.slide-controls{
+    position:fixed;
+    bottom:25px;
+    width:100%;
+    display:flex;
+    justify-content:center;
+    gap:18px;
+    z-index:120;
+}
+
+.nav-arrow{
+    width:52px;
+    height:52px;
+    border:none;
+    border-radius:50%;
+    background:rgba(255,255,255,0.18);
+    backdrop-filter:blur(12px);
+    color:white;
+    font-size:1.4rem;
+    cursor:pointer;
+    transition:0.3s ease;
+    box-shadow:0 4px 15px rgba(0,0,0,0.2);
+}
+
+.nav-arrow:hover{
+    transform:scale(1.08);
+    background:rgba(255,255,255,0.28);
+}
+
+.nav-arrow:active{
+    transform:scale(0.95);
+}
+
+@media(max-width:768px){
+
+    .slide{
+        padding:30px 18px 90px;
+    }
+
+    .slide-controls{
+        bottom:18px;
+        gap:14px;
+    }
+
+    .nav-arrow{
+        width:48px;
+        height:48px;
+        font-size:1.2rem;
+    }
+
+    .terminal{
+        padding:18px;
+        font-size:0.85rem;
+        line-height:1.5;
+    }
+
+    #gameArea{
+        height:380px;
+    }
+
+    .date-options{
+        gap:10px;
+    }
+
+    .date-btn{
+        padding:12px 16px;
+        font-size:0.9rem;
+    }
+
+    .score{
+        font-size:1.2rem;
+    }
+
+    .swipe-text{
+        bottom:70px;
+        font-size:0.8rem;
+    }
+
+
+    h1{
+        font-size:2rem;
+    }
+
+    p{
+        font-size:1rem;
+    }
+
+    .photo-box{
+        width:160px;
+        height:220px;
+    }
+}
+
+</style>
+</head>
+<body>
+
+<div class="slider" id="slider">
+
+    <!-- Slide 1 -->
+    <section class="slide slide1">
+
+        <h1>🚨 Error 404 🚨</h1>
+        <h1>Girlfriend Smile Not Found</h1>
+
+        <p>
+            System has detected dangerous anger levels 🥺<br><br>
+            The boyfriend is deeply sorry and requests immediate cuddles and forgiveness.
+        </p>
+
+        <button class="btn" onclick="forgive()">
+            Forgive Him? 💖
+        </button>
+
+        <p id="forgiveText" style="margin-top:20px;font-size:1.3rem;"></p>
+
+        
+    </section>
+
+
+    <!-- Slide 2 -->
+    <section class="slide slide2">
+
+        <h1>💻 Girlfriend Recovery Protocol</h1>
+
+        <div class="terminal" id="terminal"></div>
+
+    </section>
+
+
+    <!-- Slide 3 -->
+    <section class="slide slide3">
+
+        <h1>📸 THIS IS YOU WHEN YOU ARE ANGRY</h1>
+
+        <p>
+            Even when you're angry... you're still the prettiest girl in my universe 😭💖
+        </p>
+
+        <div class="photos">
+
+            <div class="photo-box">
+                <!-- Replace with your image -->
+                <img src="cute1.jpg" alt="Angry Cute Photo 1">
+            </div>
+
+            <div class="photo-box">
+                <!-- Replace with your image -->
+                <img src="cute2.png" alt="Angry Cute Photo 2">
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Slide 4 -->
+    <section class="slide slide4">
+
+        <h1>🎮 Catch The Hearts</h1>
+
+        <p>
+            Catch 10 hearts to unlock unlimited love 💕
+        </p>
+
+        <div id="gameArea"></div>
+
+        <div class="score">
+            Hearts Collected: <span id="score">0</span>
+        </div>
+
+    </section>
+
+
+    <!-- Slide 5 -->
+    <section class="slide slide5">
+
+        <h1>🌸 Choose Our Next Date 🌸</h1>
+
+        <p>
+            Pick one and I promise no more stupidity 😭
+        </p>
+
+        <div class="date-options">
+
+            <button class="date-btn" onclick="chooseDate('Movie Night 🎬')">
+                Movie Night 🎬
+            </button>
+
+            <button class="date-btn" onclick="chooseDate('Long Drive 🚗')">
+                Long Drive 🚗
+            </button>
+
+            <button class="date-btn" onclick="chooseDate('Ice Cream Date 🍦')">
+                Ice Cream Date 🍦
+            </button>
+
+            <button class="date-btn" onclick="chooseDate('Late Night Calls 🌙')">
+                Late Night Calls 🌙
+            </button>
+
+            <button class="date-btn" onclick="chooseDate('Anything You Want ❤️')">
+                Anything You Want ❤️
+            </button>
+
+        </div>
+
+        <p id="dateResult"></p>
+
+    </section>
+
+</div>
+
+<!-- Next & Previous Buttons -->
+<div class="slide-controls">
+
+    <button class="nav-arrow" onclick="prevSlide()">
+        ❮
+    </button>
+
+    <button class="nav-arrow" onclick="nextSlide()">
+        ❯
+    </button>
+
+</div>
+
+
+
+<script>
+
+// Floating Hearts
+for(let i=0;i<40;i++){
+    let heart=document.createElement('div');
+    heart.className='heart';
+    heart.innerHTML='❤';
+    heart.style.left=Math.random()*100+'vw';
+    heart.style.bottom='-20px';
+    heart.style.fontSize=(Math.random()*20+10)+'px';
+    heart.style.animationDuration=(Math.random()*6+4)+'s';
+    document.body.appendChild(heart);
+}
+
+// Slider Navigation
+const slider=document.getElementById('slider');
+const dots=[];
+let currentSlide=0;
+
+function goToSlide(index){
+    currentSlide=index;
+    slider.style.transform=`translateX(-${index*100}vw)`;
+
+    // Navigation dots removed
+}
+
+function nextSlide(){
+
+    currentSlide++;
+
+    if(currentSlide > 4){
+        currentSlide = 0;
+    }
+
+    goToSlide(currentSlide);
+}
+
+function prevSlide(){
+
+    currentSlide--;
+
+    if(currentSlide < 0){
+        currentSlide = 4;
+    }
+
+    goToSlide(currentSlide);
+}
+
+// Manual Navigation Only
+
+// Swipe Support
+let startX=0;
+
+slider.addEventListener('touchstart',(e)=>{
+    startX=e.touches[0].clientX;
+});
+
+slider.addEventListener('touchend',(e)=>{
+    let endX=e.changedTouches[0].clientX;
+
+    if(startX-endX>50 && currentSlide<4){
+        goToSlide(currentSlide+1);
+    }
+
+    if(endX-startX>50 && currentSlide>0){
+        goToSlide(currentSlide-1);
+    }
+});
+
+// Forgive Button
+function forgive(){
+    document.getElementById('forgiveText').innerHTML=
+    'YAYYYY 😭💖 Boyfriend access restored successfully.';
+}
+
+// Fake Hacking Terminal
+const lines=[
+'Initializing secure girlfriend recovery system...',
+'Connecting to emotional mainframe...',
+'Bypassing anger firewall...',
+'Access granted ✔',
+'Loading apology protocols...',
+'> sudo fix-boyfriend --force',
+'> scanning memories...',
+'> locating cute moments...',
+'> restoring smile.exe',
+'> decrypting hidden feelings...',
+'> WARNING: girlfriend too precious 💖',
+'> uploading hugs.tar.gz',
+'> uploading kisses.pkg',
+'> deleting boyfriend stupidity.dll',
+'> patching communication bugs...',
+'> syncing hearts...',
+'> compiling loyalty source code...',
+'> running command: forgive_boyfriend.exe',
+'> processing...',
+'> processing...',
+'> SUCCESS ✔',
+'> girlfriend smile restored successfully 😭💖'
+];
+
+const terminal=document.getElementById('terminal');
+
+// Full Realistic Hacker Effect
+let currentLine=0;
+
+function typeLine(){
+
+    if(currentLine >= lines.length) return;
+
+    const div=document.createElement('div');
+    div.className='line';
+    terminal.appendChild(div);
+
+    let text=lines[currentLine];
+    let charIndex=0;
+
+    const typing=setInterval(()=>{
+
+        div.innerHTML += text.charAt(charIndex);
+        charIndex++;
+
+        terminal.scrollTop = terminal.scrollHeight;
+
+        if(charIndex >= text.length){
+            clearInterval(typing);
+            currentLine++;
+            setTimeout(typeLine,1200);
+        }
+
+    },90);
+}
+
+// Make Slide 2 Fully Black Dynamic Hacker Mode
+const hackerSlide=document.querySelector('.slide2');
+
+setInterval(()=>{
+    hackerSlide.style.background=`rgb(${Math.random()*10},${Math.random()*20},${Math.random()*10})`;
+},200);
+
+// Start terminal effect
+setTimeout(typeLine,1000);
+
+// Catch Hearts Game
+let score=0;
+const gameArea=document.getElementById('gameArea');
+
+function createHeart(){
+
+    const heart=document.createElement('div');
+    heart.classList.add('falling-heart');
+    heart.innerHTML='💖';
+
+    heart.style.left=Math.random()*90+'%';
+
+    heart.onclick=function(){
+        score++;
+        document.getElementById('score').innerText=score;
+        heart.remove();
+
+        if(score===10){
+            setTimeout(()=>{
+                alert('Unlimited Love Unlocked 💕');
+            },100);
+        }
+    }
+
+    gameArea.appendChild(heart);
+
+    setTimeout(()=>{
+        heart.remove();
+    },3000);
+}
+
+setInterval(createHeart,800);
+
+// Date Choice
+function chooseDate(date){
+    document.getElementById('dateResult').innerHTML=
+    'Perfect 😭💖 Next date selected: <b>'+date+'</b>';
+}
+
+</script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
